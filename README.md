@@ -38,3 +38,7 @@ Section 508/WCAG: accessibility tests in tests/test_accessibility.py (language, 
 ## Real adapters and UVP bundle
 
 `service/adapters.py` implements documented request/response shapes for OpenAI, Anthropic, Gemini, Mistral, and Cohere, plus the owned model; contract tests in `tests/test_adapters.py` verify recorded fixtures per provider. Live calls execute only on customer-supplied keys. `service/uvp.py` holds the UVP routing table and bundled subscription: OneGov Intelligence Bundle, $499/month, all six providers, per-request token and cost metering, owned-model requests at zero marginal provider cost. Architecture reuses the vendor-module-superapp-shell pattern: shell, module registry, permission-gated bridge, tenant isolation, audit.
+
+## Provider proof run and mission-ready checklist (Dec 12, 2026)
+
+One router call per provider with metering: `proof/provider-proof-video.mp4` and `proof/provider-proof-results.json`. Vault and secure routes were checked for customer keys; no API keys were found for OpenAI, Anthropic, Gemini, Mistral, or Cohere, so those modules returned labeled mock-recorded responses and live calls remain key-gated. The owned model routed at zero marginal provider cost. No key values appear in the video, logs, repository, or git history; secrets scans of worktree and history are clean. Security hardening, SBOM refresh, access-control and audit verification, and the GSA-standards checklist with evidence links are in `docs/MISSION-READY-CHECKLIST.md`.

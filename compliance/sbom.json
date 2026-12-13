@@ -9,19 +9,107 @@
     },
     {
       "name": "README.md",
-      "sha256": "692916dae8cf1d2709cf8961c122d5831d09077798990486cdb3568ed2e91d06"
-    },
-    {
-      "name": "compliance/NIST-800-53-MAPPING.md",
-      "sha256": "4913ceaed714ebb0d9181747894c6829262fa99717191e4bc50ae4554b6cf967"
-    },
-    {
-      "name": "compliance/scan.sh",
-      "sha256": "ab9e0fb5c929e480482ccb34ce61377682ef27b913e6d273264bd7b04a41f4a3"
+      "sha256": "76d3a4ea26a62bc8a4f933d083d45adcbcdefce236bc8334b550d77ffdc0f4cc"
     },
     {
       "name": "docker-compose.yml",
       "sha256": "5867d3239cd5d492381aa6da27ff56e7871038bbb5f9b32793a3d5fe42eb01e5"
+    },
+    {
+      "name": "index.html",
+      "sha256": "e239a1e26654c54a838f9bdb147c0d0c5d0a93b047465f4bed011b9c89aa561c"
+    },
+    {
+      "name": "service/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "service/access.py",
+      "sha256": "5181258dcf985cb53a475c430e3b931cf582c8f577407c11301effa14a4ccd23"
+    },
+    {
+      "name": "service/adapters.py",
+      "sha256": "cc300e77ddf79ae2b4b5ad0b9f26bbd62ba82c617a88d90956d5dda4f15c53d6"
+    },
+    {
+      "name": "service/billing.py",
+      "sha256": "2ec42a45636bd72fda4da9205bb4aea5745c02f6cad227a71e5771dd2c7e5554"
+    },
+    {
+      "name": "service/providers.py",
+      "sha256": "e47d056fd89fcebbebe2ea5994d7e9179c028883d239c1edfa2668a3709488a0"
+    },
+    {
+      "name": "service/router.py",
+      "sha256": "039bdd572c152a4685b4e20701d522837613e9cf83310a3235e21a555c8e93c2"
+    },
+    {
+      "name": "service/server.py",
+      "sha256": "5f4202a9d39d9a4f88592cf342ed07dcd778f78f6be12236e3fd43d7c82f9a45"
+    },
+    {
+      "name": "service/uvp.py",
+      "sha256": "02a389a1a9e1a1e2e405c5c16d46a84bbee0b4193d61c73d88696cc06c894f62"
+    },
+    {
+      "name": "tests/test_accessibility.py",
+      "sha256": "6da0c426de2f651a1174e8330f9c935dc1f015eebf36b101b2394966e5574cd3"
+    },
+    {
+      "name": "tests/test_adapters.py",
+      "sha256": "f8bda1dd5713cb88ffb5a81975a0f3e15d8e3366cfa653b106a9794012017597"
+    },
+    {
+      "name": "tests/test_service.py",
+      "sha256": "ac7f2588b2ebf36d784375bbc4f37e1668946df3664223745cca9dba5f99ac17"
+    },
+    {
+      "name": "tests/fixtures/anthropic.json",
+      "sha256": "9fbeb20e0b2a8d7951c89bbf793057b0f0bc07fa407e1a554a1ed52c46483b1b"
+    },
+    {
+      "name": "tests/fixtures/cohere.json",
+      "sha256": "1b9825241a231474f5e9e53d75a558fbbeaad725c2f0a4fe17e258a5fdf6327a"
+    },
+    {
+      "name": "tests/fixtures/gemini.json",
+      "sha256": "87864f649379785cc24e8670d989af253168f6045d7127c8174408c2184606fd"
+    },
+    {
+      "name": "tests/fixtures/mistral.json",
+      "sha256": "477b24dedc408b4d25e98f0f45e062ae61c42cb9992c4d86c26bc223626b5df0"
+    },
+    {
+      "name": "tests/fixtures/openai.json",
+      "sha256": "f1849e2db402a8cabf3f296d0acb6d55202b919555dc95afebff65842f822bb4"
+    },
+    {
+      "name": "web/index.html",
+      "sha256": "e239a1e26654c54a838f9bdb147c0d0c5d0a93b047465f4bed011b9c89aa561c"
+    },
+    {
+      "name": "infra/k8s/deployment.yaml",
+      "sha256": "00d1aa1e3fa2a6200f643dd822b8533a399ee5b210991e3da18011afb8586ae8"
+    },
+    {
+      "name": "infra/terraform/main.tf",
+      "sha256": "d6494052fe67a3dd288f5b49415c78a0d03a8fca9e0781508e210c44bd81edbb"
+    },
+    {
+      "name": "proof/demo.png",
+      "sha256": "a7bdca0745eacb97868df23117e020846f56b339310dcaeb6e023c8825545bb0"
+    },
+    {
+      "name": "proof/proof-video.mp4",
+      "sha256": "98f12b7779ca0a55432019a7a580ee03de610ca07fa9f32a0569ec896ebbd7d7"
+    },
+    {
+      "name": "proof/provider-proof-results.json",
+      "sha256": "b256fcce1f1473feabae959e50dd911e0091e547608bb3c9e68ef379f6d60388"
+    },
+    {
+      "name": "proof/provider-proof-video.mp4",
+      "sha256": "e4fa4e080e950866e9c6f17f4456fcf54a64874e673a59c64a6b6ebd989b737b"
     },
     {
       "name": "docs/FEDRAMP-READINESS.md",
@@ -40,48 +128,13 @@
       "sha256": "a91ab0ca757097369bf4ca9a4eaf785c072f686b3bdbcac5a89d53d8cddf411f"
     },
     {
-      "name": "infra/k8s/deployment.yaml",
-      "sha256": "00d1aa1e3fa2a6200f643dd822b8533a399ee5b210991e3da18011afb8586ae8"
+      "name": "compliance/NIST-800-53-MAPPING.md",
+      "sha256": "4913ceaed714ebb0d9181747894c6829262fa99717191e4bc50ae4554b6cf967"
     },
     {
-      "name": "infra/terraform/main.tf",
-      "sha256": "d6494052fe67a3dd288f5b49415c78a0d03a8fca9e0781508e210c44bd81edbb"
-    },
-    {
-      "name": "proof/demo.png",
-      "sha256": "4866d33505fb0a507ea1140d20c1dd6cef2a5277e60d1dab5b6de75ababe2277"
-    },
-    {
-      "name": "service/__init__.py",
-      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-    },
-    {
-      "name": "service/access.py",
-      "sha256": "5181258dcf985cb53a475c430e3b931cf582c8f577407c11301effa14a4ccd23"
-    },
-    {
-      "name": "service/billing.py",
-      "sha256": "2ec42a45636bd72fda4da9205bb4aea5745c02f6cad227a71e5771dd2c7e5554"
-    },
-    {
-      "name": "service/providers.py",
-      "sha256": "c84c1ad73d680f1f4c4efdd4f039040a95fc4d16b6af7d5eea9fb14e2914d49f"
-    },
-    {
-      "name": "service/router.py",
-      "sha256": "039bdd572c152a4685b4e20701d522837613e9cf83310a3235e21a555c8e93c2"
-    },
-    {
-      "name": "service/server.py",
-      "sha256": "5f4202a9d39d9a4f88592cf342ed07dcd778f78f6be12236e3fd43d7c82f9a45"
-    },
-    {
-      "name": "tests/test_service.py",
-      "sha256": "ac7f2588b2ebf36d784375bbc4f37e1668946df3664223745cca9dba5f99ac17"
-    },
-    {
-      "name": "web/index.html",
-      "sha256": "e239a1e26654c54a838f9bdb147c0d0c5d0a93b047465f4bed011b9c89aa561c"
+      "name": "compliance/scan.sh",
+      "sha256": "ab9e0fb5c929e480482ccb34ce61377682ef27b913e6d273264bd7b04a41f4a3"
     }
-  ]
+  ],
+  "comment": "Python standard library only; no third-party dependencies."
 }
