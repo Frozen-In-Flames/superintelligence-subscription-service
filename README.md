@@ -1,0 +1,36 @@
+# Super-Intelligence Subscription Service
+
+One subscription connecting multiple intelligence providers through a super-app shell, built onto the vendor-module-superapp-shell and cross-agency-data-model-consolidation-tool infrastructure. A product a shared-services procurement channel can sell to agency customers: one fee, one identity, one audit trail, many modules.
+
+No endorsement or affiliation is claimed with any agency or provider named.
+
+## Ownership model
+
+Frozen In Flames LLM, the owned model of Aries Drake Hilton, is a first-class provider in the router with no third-party dependency and no imported guardrails. Third-party APIs (OpenAI, Anthropic, Google Gemini, Mistral AI, Cohere) are optional modules a customer enables with customer-supplied keys, clearly labeled, with provider policy layers documented before enablement (guardrail transparency in `service/providers.py`).
+
+## Architecture
+
+- Super-app shell modules per provider, manifest-style registry in `service/providers.py`.
+- Routing engine (`service/router.py`): task-based selection, owned model preferred when capable, otherwise cost/latency score; cost and latency accounting per request.
+- Subscription tiers and billing state machine (`service/billing.py`): starter, agency, enterprise; Stripe test-mode checkout payload; PayPal follows the same state machine.
+- Tenant and agency isolation, RBAC, permission denial, audit trail (`service/access.py`).
+- Usage metering per tenant; admin usage endpoint.
+- API server (`service/server.py`): POST /route, GET /usage, GET /providers, GET /healthz. OAuth2/JWT in production; demo token claims checked for tenant and role.
+- Data: PostgreSQL via compose; encryption in transit and at rest is a deployment requirement documented for operators.
+- Infrastructure: Docker, compose with Prometheus and Grafana, Kubernetes deployment with horizontal pod autoscaling, Terraform cloud variable covering AWS, Azure, GCP, and Oracle.
+
+## Shared-services alignment
+
+Consolidated procurement is the problem this solves: agencies stop buying separate stacks per vendor. Modules plug into one shell with shared identity, metering, billing, and audit, the same consolidation pattern as the data-model tool. Cloud deployment targets the established government cloud providers.
+
+## Proof
+
+7 tests pass: owned-first routing, task routing, no-provider rejection, metering isolation, billing state machine, permission denial, guardrail transparency. Live demo routes tasks in browser with metering. Proof video in `proof/`.
+
+## Honest limits
+
+Live third-party calls require customer-supplied keys; without keys, recorded mock responses are returned and labeled. Billing is test-mode integration code, not live charges. Owned-model responses in this service layer are routed to the model endpoint; model quality is measured in its own repository. Production deployment requires operator secrets management, TLS, and database migrations.
+
+## Federal standards readiness
+
+Section 508/WCAG: accessibility tests in tests/test_accessibility.py (language, labels, skip link, focus visible, live region). NIST SP 800-53 mapping in compliance/NIST-800-53-MAPPING.md. FedRAMP readiness documentation in docs/FEDRAMP-READINESS.md, honest status: readiness, not authorization. FIPS-validated crypto via platform modules, encryption in transit/at rest, audit logging, RBAC, vulnerability scanning (compliance/scan.sh), SBOM (compliance/sbom.json), tenant isolation, records retention, incident response runbook in docs/.

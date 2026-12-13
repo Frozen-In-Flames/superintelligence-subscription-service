@@ -1,0 +1,87 @@
+{
+  "spdxVersion": "SPDX-2.3",
+  "name": "superintelligence-subscription-service",
+  "packages": [],
+  "files": [
+    {
+      "name": "Dockerfile",
+      "sha256": "93c5eaae489ba116e5752f31bd140679332bd7b00543b3e3a68c00e7c86d7f9b"
+    },
+    {
+      "name": "README.md",
+      "sha256": "692916dae8cf1d2709cf8961c122d5831d09077798990486cdb3568ed2e91d06"
+    },
+    {
+      "name": "compliance/NIST-800-53-MAPPING.md",
+      "sha256": "4913ceaed714ebb0d9181747894c6829262fa99717191e4bc50ae4554b6cf967"
+    },
+    {
+      "name": "compliance/scan.sh",
+      "sha256": "ab9e0fb5c929e480482ccb34ce61377682ef27b913e6d273264bd7b04a41f4a3"
+    },
+    {
+      "name": "docker-compose.yml",
+      "sha256": "5867d3239cd5d492381aa6da27ff56e7871038bbb5f9b32793a3d5fe42eb01e5"
+    },
+    {
+      "name": "docs/FEDRAMP-READINESS.md",
+      "sha256": "ea502fa408d759a2b875b7e90e80b033bbdcc0f74e53edfe5d66ac6faf385e27"
+    },
+    {
+      "name": "docs/INCIDENT-RESPONSE.md",
+      "sha256": "e04b204ae387a637f10fb29cd3e9ec203895c2bd9dc982e87ac28c431f7e0415"
+    },
+    {
+      "name": "docs/RETENTION.md",
+      "sha256": "3bba7a01d36c76297c6395de3320996dd986b2a63c9c8a78275b4d45a8773f9b"
+    },
+    {
+      "name": "docs/SECURITY.md",
+      "sha256": "a91ab0ca757097369bf4ca9a4eaf785c072f686b3bdbcac5a89d53d8cddf411f"
+    },
+    {
+      "name": "infra/k8s/deployment.yaml",
+      "sha256": "00d1aa1e3fa2a6200f643dd822b8533a399ee5b210991e3da18011afb8586ae8"
+    },
+    {
+      "name": "infra/terraform/main.tf",
+      "sha256": "d6494052fe67a3dd288f5b49415c78a0d03a8fca9e0781508e210c44bd81edbb"
+    },
+    {
+      "name": "proof/demo.png",
+      "sha256": "4866d33505fb0a507ea1140d20c1dd6cef2a5277e60d1dab5b6de75ababe2277"
+    },
+    {
+      "name": "service/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "service/access.py",
+      "sha256": "5181258dcf985cb53a475c430e3b931cf582c8f577407c11301effa14a4ccd23"
+    },
+    {
+      "name": "service/billing.py",
+      "sha256": "2ec42a45636bd72fda4da9205bb4aea5745c02f6cad227a71e5771dd2c7e5554"
+    },
+    {
+      "name": "service/providers.py",
+      "sha256": "c84c1ad73d680f1f4c4efdd4f039040a95fc4d16b6af7d5eea9fb14e2914d49f"
+    },
+    {
+      "name": "service/router.py",
+      "sha256": "039bdd572c152a4685b4e20701d522837613e9cf83310a3235e21a555c8e93c2"
+    },
+    {
+      "name": "service/server.py",
+      "sha256": "5f4202a9d39d9a4f88592cf342ed07dcd778f78f6be12236e3fd43d7c82f9a45"
+    },
+    {
+      "name": "tests/test_service.py",
+      "sha256": "ac7f2588b2ebf36d784375bbc4f37e1668946df3664223745cca9dba5f99ac17"
+    },
+    {
+      "name": "web/index.html",
+      "sha256": "e239a1e26654c54a838f9bdb147c0d0c5d0a93b047465f4bed011b9c89aa561c"
+    }
+  ]
+}

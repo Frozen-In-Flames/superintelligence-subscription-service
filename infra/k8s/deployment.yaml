@@ -1,0 +1,23 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: superintelligence-api}
+spec:
+  replicas: 3
+  selector: {matchLabels: {app: superintelligence-api}}
+  template:
+    metadata: {labels: {app: superintelligence-api}}
+    spec:
+      containers:
+      - name: api
+        image: superintelligence-subscription-service:latest
+        ports: [{containerPort: 8080}]
+        resources: {requests: {cpu: 250m, memory: 256Mi}}
+---
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata: {name: superintelligence-api}
+spec:
+  scaleTargetRef: {apiVersion: apps/v1, kind: Deployment, name: superintelligence-api}
+  minReplicas: 3
+  maxReplicas: 20
+  metrics: [{type: Resource, resource: {name: cpu, target: {type: Utilization, averageUtilization: 70}}}]

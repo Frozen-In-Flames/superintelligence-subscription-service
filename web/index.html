@@ -1,0 +1,29 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Super-Intelligence Subscription Service</title>
+<style>body{font-family:system-ui;margin:0;background:#0b1020;color:#e8ecf8}main{max-width:960px;margin:auto;padding:24px}
+.card{background:#151c33;border:1px solid #2a3557;border-radius:12px;padding:16px;margin:12px 0}button{background:#4f7cff;color:#fff;border:0;padding:10px 16px;border-radius:8px}
+select,input{padding:10px;border-radius:8px;width:100%;margin:6px 0}.owned{border-color:#37d99a}:focus{outline:3px solid #ffd166;outline-offset:2px}</style></head><body><a href="#main" style="color:#fff">Skip to main content</a><main id="main">
+<h1>Super-Intelligence Subscription Service</h1>
+<p>One subscription. Many intelligence modules. Built on the vendor-module super-app shell for shared-services procurement alignment.</p>
+<section class="card owned"><h2>Frozen In Flames LLM</h2><p>Owned model by Aries Drake Hilton. First-class provider. No third-party dependency. No imported guardrails.</p></section>
+<section class="card"><h2>Optional API modules</h2><p>OpenAI, Anthropic, Google Gemini, Mistral AI, Cohere. Customer-supplied keys. Provider policy layers documented before enablement.</p></section>
+<section class="card"><h2>Route a task</h2>
+<label>Task <select id="task"><option>general</option><option>document</option><option>code</option><option>rag</option><option>multimodal</option></select></label>
+<label>Prompt <input id="prompt" value="Summarize this agency document"></label>
+<button id="go">Route</button><pre id="out" aria-live="polite"></pre></section>
+<section class="card"><h2>Subscription tiers</h2><ul><li>Starter $49/mo: owned model, 5 seats</li>
+<li>Agency $499/mo: all modules, 100 seats</li><li>Enterprise $2,499/mo: all modules, 1,000 seats</li></ul>
+<p>Usage metering, tenant isolation, RBAC, audit trail included.</p></section>
+</main><script>
+const P={"frozen-in-flames-llm":{caps:["general","document","code","creative"],cost:0},
+openai:{caps:["general","code","multimodal"],cost:.005},anthropic:{caps:["document","general"],cost:.003},
+gemini:{caps:["multimodal","general","document"],cost:.00125},mistral:{caps:["general","code"],cost:.002},
+cohere:{caps:["rag","general"],cost:.0015}};
+let meter={requests:0,tokens:0,cost:0};
+document.getElementById('go').onclick=()=>{const t=task.value,p=prompt.value;
+const cands=Object.keys(P).filter(k=>P[k].caps.includes(t));
+const chosen=cands.includes("frozen-in-flames-llm")?"frozen-in-flames-llm":cands.sort((a,b)=>P[a].cost-P[b].cost)[0];
+const tokens=p.split(/\s+/).length,cost=tokens/1000*P[chosen].cost;
+meter.requests++;meter.tokens+=tokens;meter.cost+=cost;
+out.textContent=JSON.stringify({provider:chosen,mode:chosen==="frozen-in-flames-llm"?"owned-model":"mock-recorded (customer key required for live)",tokens,cost,usage:meter},null,2);};
+</script></body></html>
