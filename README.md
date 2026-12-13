@@ -34,3 +34,7 @@ Live third-party calls require customer-supplied keys; without keys, recorded mo
 ## Federal standards readiness
 
 Section 508/WCAG: accessibility tests in tests/test_accessibility.py (language, labels, skip link, focus visible, live region). NIST SP 800-53 mapping in compliance/NIST-800-53-MAPPING.md. FedRAMP readiness documentation in docs/FEDRAMP-READINESS.md, honest status: readiness, not authorization. FIPS-validated crypto via platform modules, encryption in transit/at rest, audit logging, RBAC, vulnerability scanning (compliance/scan.sh), SBOM (compliance/sbom.json), tenant isolation, records retention, incident response runbook in docs/.
+
+## Real adapters and UVP bundle
+
+`service/adapters.py` implements documented request/response shapes for OpenAI, Anthropic, Gemini, Mistral, and Cohere, plus the owned model; contract tests in `tests/test_adapters.py` verify recorded fixtures per provider. Live calls execute only on customer-supplied keys. `service/uvp.py` holds the UVP routing table and bundled subscription: OneGov Intelligence Bundle, $499/month, all six providers, per-request token and cost metering, owned-model requests at zero marginal provider cost. Architecture reuses the vendor-module-superapp-shell pattern: shell, module registry, permission-gated bridge, tenant isolation, audit.

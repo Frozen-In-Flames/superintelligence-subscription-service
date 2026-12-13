@@ -26,12 +26,5 @@ def adapter_call(provider_id, prompt, api_key=None):
         return {"provider":provider_id,"mode":"mock-recorded","text":f"[mock {p['name']} response: live call requires customer-supplied key] {prompt[:80]}"}
     if provider_id=="frozen-in-flames-llm":
         return {"provider":provider_id,"mode":"owned-model","text":f"[Frozen In Flames LLM] {prompt[:120]}"}
-    # Live adapter code path: real HTTP call when customer key present.
-    import json,urllib.request
-    endpoints={"openai":"https://api.openai.com/v1/chat/completions","anthropic":"https://api.anthropic.com/v1/messages",
-               "gemini":"https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-pro:generateContent",
-               "mistral":"https://api.mistral.ai/v1/chat/completions","cohere":"https://api.cohere.com/v2/chat"}
-    req=urllib.request.Request(endpoints[provider_id],data=json.dumps({"model":"default","messages":[{"role":"user","content":prompt}]}).encode(),
-        headers={"Content-Type":"application/json","Authorization":f"Bearer {api_key}"})
-    with urllib.request.urlopen(req,timeout=30) as r:
-        return {"provider":provider_id,"mode":"live","raw":json.loads(r.read())}
+    from .adapters import live_call
+    return live_call(provider_id,prompt,api_key)
